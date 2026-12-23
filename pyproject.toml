@@ -1,6 +1,6 @@
 [project]
 name = "pii-poort"
-version = "0.1.0"
+version = "0.1.1"
 description = "FastAPI/Presidio microservice for reversible PII pseudonymization (NL-focused)"
 requires-python = ">=3.12"
 

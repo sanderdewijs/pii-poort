@@ -22,7 +22,7 @@ from shadowlab.analyze.pipeline import (
     spans_overlap,
 )
 
-VALID_BSN = "111222333"
+VALID_BSN = "999990111"
 
 
 def _write_jsonl(path: Path, rows: list[dict]) -> None:
@@ -439,7 +439,7 @@ class TestCanaryMatching:
             for f in findings
             if f.get("layer") == "presidio" and f.get("type") == "NL_BSN"
         ]
-        assert layer_hits, "Presidio layer must flag valid BSN 111222333"
+        assert layer_hits, "Presidio layer must flag valid BSN 999990111"
         hit = layer_hits[0]
         assert text[hit["start"] : hit["end"]] == VALID_BSN
         assert VALID_BSN in hit["snippet"]

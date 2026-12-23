@@ -29,13 +29,13 @@ Bij overlap wint de **laag** eerst, de score pas daarna. Dat is de hele reden vo
 
 Een BSN en een RSIN zijn allebei negen cijfers achter dezelfde elfproef, dus het nummer zélf kan ze nooit onderscheiden — alleen de context eromheen. Daarom mag de elfproef in deze twee recognizers alleen *afwijzen*: bij een geldig nummer geeft `validate_result()` bewust `None` terug ("geen oordeel"), waarna de pattern-score plus Presidio's context-boost beslissen.
 
-Dit is niet vrijblijvend: `True` teruggeven zet de score op `MAX_SCORE`, waardoor beide op 1.00 uitkomen en de winnaar willekeurig wordt. Precies zo kwam `BSN 111222333` ooit als `NL_RSIN` uit de service.
+Dit is niet vrijblijvend: `True` teruggeven zet de score op `MAX_SCORE`, waardoor beide op 1.00 uitkomen en de winnaar willekeurig wordt. Precies zo kwam `BSN 999990111` ooit als `NL_RSIN` uit de service.
 
 | Tekst | NL_BSN | NL_RSIN | Uitkomst |
 |---|---|---|---|
-| `BSN 111222333` | 0.75 | 0.20 | `NL_BSN` |
-| `RSIN 111222333` | 0.40 | 0.55 | `NL_RSIN` |
-| `111222333` | 0.40 | 0.20 | `NL_BSN` — een kaal elfproef-nummer is eerder een burger |
+| `BSN 999990111` | 0.75 | 0.20 | `NL_BSN` |
+| `RSIN 999990111` | 0.40 | 0.55 | `NL_RSIN` |
+| `999990111` | 0.40 | 0.20 | `NL_BSN` — een kaal elfproef-nummer is eerder een burger |
 
 spaCy leest die cijfers overigens óók als `DATE_TIME` (0.85), hoger dan de BSN op 0.75. Dat het tóch een BSN blijft, komt puur doordat de `regex`-laag van de `ner`-laag wint, ongeacht score.
 
@@ -112,7 +112,7 @@ curl -X POST http://127.0.0.1:8000/v1/pseudonymize \
   -H "X-PII-Token: $PII_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
-    "text": "Mijn naam is Jan Jansen, BSN 111222333",
+    "text": "Mijn naam is Jan Jansen, BSN 999990111",
     "vault_id": "user_42",
     "context": {"source": "smoke"}
   }'

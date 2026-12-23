@@ -16,7 +16,7 @@ awk '/^<!-- quickstart -->$/ {volgt=1; next}
 
 bash -euo pipefail "$werk/quickstart.sh" | tee "$werk/uitvoer"
 
-! grep -qE 'Jansen|111222333' answer.json || { echo "FOUT: gegevens niet vervangen"; exit 1; }
+! grep -qE 'Jansen|999990111' answer.json || { echo "FOUT: gegevens niet vervangen"; exit 1; }
 grep -q 'Beste Sanne Jansen, uw polis loopt door.' "$werk/uitvoer" || { echo "FOUT: niet terugvertaald"; exit 1; }
 docker compose exec -T pii-poort python -m app.opruimen
 echo "QUICKSTART WERKT"

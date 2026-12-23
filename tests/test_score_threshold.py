@@ -27,7 +27,7 @@ BARE_EIGHT = "87654321"
 assert not passes_elfproef(BARE_EIGHT)
 
 # Checksum-valid BSN used elsewhere; bare pattern score is 0.40.
-VALID_BSN = "111222333"
+VALID_BSN = "999990111"
 assert passes_elfproef(VALID_BSN)
 
 # Regex-only allow-list: spaCy also tags bare digit runs as DATE_TIME (0.85),

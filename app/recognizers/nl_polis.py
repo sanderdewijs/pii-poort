@@ -18,12 +18,12 @@ Base score 0.5 clears the default service threshold (0.4) without context,
 so embedded/mangled canary tiers that omit ``polis`` still redacts.
 
 Label-greediness guard: the optional separator lets the pattern swallow
-administrative labels before a number (``BSN 111222333``, ``KVK 12345678``).
+administrative labels before a number (``BSN 999990111``, ``KVK 12345678``).
 Overlap-trim then hands the digits to NL_BSN/NL_KVK but leaves the bare
 label as a POLIS remnant. ``validate_result`` rejects a match only when
 there is a space/hyphen between letters and digits *and* the letter prefix
 is in a deny-list of known non-polis labels. Contiguous runs
-(``ZP2728882``, even ``BSN111222333``) are never rejected — the latter is
+(``ZP2728882``, even ``BSN999990111``) are never rejected — the latter is
 accepted over-redaction because NL_BSN needs a word boundary before the
 digits and cannot fire inside a mashed token.
 """

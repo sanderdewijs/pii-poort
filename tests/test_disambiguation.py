@@ -19,7 +19,7 @@ if not spacy.util.is_package("nl_core_news_lg"):
 from app.analyzer import get_analyzer  # noqa: E402
 from app.pseudonymizer import select_spans  # noqa: E402
 
-NUMBER = "111222333"
+NUMBER = "999990111"
 
 
 def _chosen_type_for_number(text: str) -> str | None:
@@ -217,9 +217,9 @@ def _final_spans(text: str) -> list[tuple[str, str]]:
 
 def test_bsn_label_plus_digits_final_selection_has_no_polis() -> None:
     """Separated 'BSN <digits>' must not leave a POLIS remnant on the label."""
-    text = "Client heeft BSN 111222333 doorgegeven."
+    text = "Client heeft BSN 999990111 doorgegeven."
     spans = _final_spans(text)
-    assert ("NL_BSN", "111222333") in spans
+    assert ("NL_BSN", "999990111") in spans
     assert not any(entity == "POLIS" for entity, _ in spans), spans
 
 
@@ -243,12 +243,12 @@ def test_contiguous_polis_unchanged() -> None:
 
 
 def test_contiguous_bsn_label_digits_accepted_as_polis_over_redaction() -> None:
-    # Contiguous "BSN111222333" (3 letters + 9 digits) matches POLIS and has
+    # Contiguous "BSN999990111" (3 letters + 9 digits) matches POLIS and has
     # no separator, so the deny-list does not apply. NL_BSN's \b\d{8,9}\b needs
     # a word boundary before the digits — none exists inside this blob — so
     # NL_BSN cannot fire. POLIS redacting the whole mashed token is accepted
     # over-redaction rather than fighting the pattern.
-    text = "BSN111222333"
+    text = "BSN999990111"
     spans = _final_spans(text)
-    assert ("POLIS", "BSN111222333") in spans
+    assert ("POLIS", "BSN999990111") in spans
     assert not any(entity == "NL_BSN" for entity, _ in spans), spans

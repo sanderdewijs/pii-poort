@@ -1,8 +1,8 @@
 Mijn naam is Jan Jansen en ik woon in Utrecht.
 Bel me op 06-12345678 als je vragen hebt.
-Mijn IBAN is NL91ABNA0417164300 en mijn BSN 111222333.
+Mijn IBAN is NL91ABNA0417164300 en mijn BSN 999990111.
 Schrijf naar postcode 1234 AB, ter attentie van Marieke.
 Ik ben 47 jaar en geboren in 1979.
 Stuur de factuur naar info@example.nl.
 KvK-nummer 12345678 staat op de website.
-RSIN: fiscaal nummer 123456782 hoort bij de stichting.
+RSIN: fiscaal nummer 999990123 hoort bij de stichting.

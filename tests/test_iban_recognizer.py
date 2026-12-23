@@ -78,7 +78,7 @@ def test_foreign_ibans_are_covered(analyzer, land: str, text: str) -> None:
         ("ongeldige checksum", "Rekening NL91ABNA0417164301 graag."),
         ("polisnummer met landcode", "Mijn polisnummer is CZ12345678."),
         ("polis met spatie", "Polis VGZ 1234567890 loopt tot eind dit jaar."),
-        ("bsn", "Mijn burgerservicenummer is 111222333."),
+        ("bsn", "Mijn burgerservicenummer is 999990111."),
         ("postcode", "Ik woon op 1012 EN in Amsterdam."),
         ("dossiernummer", "Dossier AB12CD3456789012 staat open."),
         ("medicatie", "Ik slik B12 en ijzertabletten."),

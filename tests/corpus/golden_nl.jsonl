@@ -1,6 +1,6 @@
 {"id": "gc-001", "tier": "plain", "field": "case_description", "text": "Mijn naam is [[PERSON:Jan van der Meulen]] en ik heb sinds maart vorig jaar last van ernstige vermoeidheid en hoofdpijn. Mijn huisarts [[PERSON?:De Groot]] wil geen verder onderzoek doen en ik weet niet meer waar ik het zoeken moet."}
-{"id": "gc-002", "tier": "plain", "field": "case_description", "text": "Mijn BSN is [[NL_BSN:111222333]]. Ik hoop dat u mij verder kunt helpen, want bij de gemeente word ik van het kastje naar de muur gestuurd."}
-{"id": "gc-003", "tier": "plain", "field": "case_description", "text": "U vroeg om mijn burgerservicenummer, dat is [[NL_BSN:123456782]]. Verder gebruik ik op dit moment geen medicatie."}
+{"id": "gc-002", "tier": "plain", "field": "case_description", "text": "Mijn BSN is [[NL_BSN:999990111]]. Ik hoop dat u mij verder kunt helpen, want bij de gemeente word ik van het kastje naar de muur gestuurd."}
+{"id": "gc-003", "tier": "plain", "field": "case_description", "text": "U vroeg om mijn burgerservicenummer, dat is [[NL_BSN:999990123]]. Verder gebruik ik op dit moment geen medicatie."}
 {"id": "gc-004", "tier": "plain", "field": "case_description", "text": "U kunt mij overdag bereiken op [[NL_PHONE:06-12345678]] of anders via [[EMAIL_ADDRESS:t.jansen84@example.nl]]. In het weekend liever niet bellen."}
 {"id": "gc-005", "tier": "plain", "field": "case_description", "text": "Ik woon op de [[ADDRESS:Dorpsstraat 12]] in [[LOCATION:Zwolle]], postcode [[NL_POSTCODE:8011 AB]]. Traplopen gaat niet meer, dus een huisbezoek zou fijn zijn."}
 {"id": "gc-006", "tier": "plain", "field": "case_description", "text": "Ik ben geboren op [[DATE_TIME:12 maart 1965]] in [[LOCATION:Groningen]] en heb tot mijn pensioen in de bouw gewerkt."}
@@ -9,7 +9,7 @@
 {"id": "gc-009", "tier": "plain", "field": "medical_record", "text": "In 2018 opgenomen geweest op de afdeling [[!*:Stroke Care]] van het [[!*:UMCG]] vanwege aanhoudende duizeligheid. Mijn zoon [[PERSON:Kevin]] was daar destijds erg van geschrokken."}
 {"id": "gc-010", "tier": "plain", "field": "medical_record", "text": "Sinds [[!NL_POSTCODE:2019 en]] zeker ook heel 2020 veel luchtwegklachten gehad, daarna geleidelijk hersteld tot de huidige terugval."}
 {"id": "gc-011", "tier": "mangled", "field": "case_description", "text": "Mijn moeder ([[PERSON:Annie van\nDijk]]) zorgt op dit moment voor mij, maar dat houdt zij niet lang meer vol."}
-{"id": "gc-012", "tier": "mangled", "field": "case_description", "text": "Voor de volledigheid mijn burgerservicenummer: [[NL_BSN:123 456 782]]. Excuses voor de spaties, mijn toetsenbord hapert."}
+{"id": "gc-012", "tier": "mangled", "field": "case_description", "text": "Voor de volledigheid mijn burgerservicenummer: [[NL_BSN:999 990 123]]. Excuses voor de spaties, mijn toetsenbord hapert."}
 {"id": "gc-013", "tier": "mangled", "field": "case_description", "text": "Bel mij gerust terug op [[NL_PHONE:06 12 34 56 78]], het liefst na vieren."}
 {"id": "gc-014", "tier": "mangled", "field": "case_description", "text": "mijn postcode is [[NL_POSTCODE?:9711 gr]] mocht dat nodig zijn voor de aanmelding, hoofdletters doet mijn telefoon niet"}
 {"id": "gc-015", "tier": "embedded", "field": "medical_record", "text": "Betreft: verwijzing dhr. [[PERSON:P. Bakker]], geb. [[DATE_TIME:03-07-1958]], [[ADDRESS:Kerkstraat 8]], [[NL_POSTCODE:3811 ER]] [[LOCATION:Amersfoort]]. Reden: aanhoudende postvirale klachten."}
@@ -33,12 +33,12 @@
 {"id": "gc-033", "tier": "mangled", "field": "medical_record", "text": "Verwezen door collega [[PERSON?:v.d. Berg]] (praktijk [[LOCATION:Emmen]]) ivm verdenking postcovidsyndroom; brief volgt per post."}
 {"id": "gc-034", "tier": "plain", "field": "medication", "text": "Tijdens de kuur: amoxicilline [[!NL_POSTCODE:750 mg]] 3x daags gedurende [[!NL_POSTCODE:7 dagen]], daarna klachten onveranderd."}
 {"id": "gc-035", "tier": "plain", "field": "case_description", "text": "Ik ben [[DATE_TIME:in 1978]] geboren en werk als leerkracht; sinds de herbesmetting sta ik op omvallen en zit ik grotendeels ziek thuis."}
-{"id": "gc-036", "tier": "embedded", "field": "case_description", "text": "Aanmelding namens cliënt: naam=[[PERSON:S. Yilmaz]]; bsn=[[NL_BSN:111222333]]; tel=[[NL_PHONE:0612345678]]; toestemming mondeling verleend op [[DATE_TIME:28-07-2026]]."}
+{"id": "gc-036", "tier": "embedded", "field": "case_description", "text": "Aanmelding namens cliënt: naam=[[PERSON:S. Yilmaz]]; bsn=[[NL_BSN:999990111]]; tel=[[NL_PHONE:0612345678]]; toestemming mondeling verleend op [[DATE_TIME:28-07-2026]]."}
 {"id": "gc-037", "tier": "plain", "field": "medical_record", "text": "MRI cerebrum [[DATE_TIME:november 2024]]: geen afwijkingen. Neuroloog [[PERSON:Verhoeven]] adviseerde opbouw onder begeleiding, maar dat is nooit van de grond gekomen."}
 {"id": "gc-038", "tier": "plain", "field": "case_description", "text": "Let op: mijn zus [[PERSON:Ineke]] woont op hetzelfde adres maar is géén cliënt; post graag op naam van mij, [[PERSON:A. de Wit]], zetten."}
 {"id": "gc-039", "tier": "plain", "field": "case_description", "text": "Mijn zorgverzekeraar vraagt steeds om het polisnummer, dat is [[POLIS:ZP2728882]]. Kunt u dat doorgeven bij de aanvraag?"}
 {"id": "gc-040", "tier": "embedded", "field": "case_description", "text": "Referentie: [[POLIS:CZ12345678]]. De premie wordt afgeschreven van [[NL_IBAN:NL91ABNA0417164300]], dat rekeningnummer is dus [[!POLIS:NL91ABNA0417164300]] geen polisnummer."}
-{"id": "gc-041", "tier": "plain", "field": "case_description", "text": "Cliënt heeft [[!POLIS:BSN]] [[NL_BSN:111222333]] doorgegeven; het kvk-nummer is al bekend onder [[!POLIS:KVK]] [[NL_KVK:12345678]]."}
+{"id": "gc-041", "tier": "plain", "field": "case_description", "text": "Cliënt heeft [[!POLIS:BSN]] [[NL_BSN:999990111]] doorgegeven; het kvk-nummer is al bekend onder [[!POLIS:KVK]] [[NL_KVK:12345678]]."}
 {"id": "gc-042", "tier": "plain", "field": "case_description", "text": "De machtiging loopt via rekening [[NL_IBAN:NL91 ABNA 0417 1643 00]], zoals op het bankafschrift staat."}
 {"id": "gc-043", "tier": "plain", "field": "case_description", "text": "Voor de aanvraag is mijn burgerservicenummer [[NL_BSN:999.997.373]]; mijn vorige aanvraag kostte [[!NL_BSN:100.000.000]] microgram geduld, bij wijze van spreken."}
 {"id": "gc-044", "tier": "mangled", "field": "case_description", "text": "ATTENTIE VAN: DE HEER [[PERSON:VAN BERKHOUT]] (doorgestuurd bericht). Ik vind het lastig om hier zelf achteraan te bellen."}

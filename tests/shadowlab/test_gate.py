@@ -82,7 +82,7 @@ def _fixture(fid: str, corpus: str, text: str, residuals: list[dict] | None = No
 def test_hard_and_clean_corpus_split_on_ground_truth() -> None:
     manifest = {
         "req-lek": [{"type": "PERSON", "surface": "Marieke de Vries", "difficulty": "plain"}],
-        "req-schoon": [{"type": "NL_BSN", "surface": "123456782", "difficulty": "plain"}],
+        "req-schoon": [{"type": "NL_BSN", "surface": "999990123", "difficulty": "plain"}],
     }
     records = [
         {

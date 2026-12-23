@@ -48,7 +48,7 @@ from app.vault import Vault, VaultConfig
 logging.basicConfig(level=os.environ.get("LOG_LEVEL", "INFO"))
 logger = logging.getLogger("pii-poort")
 
-app = FastAPI(title="pii-poort", version="0.1.0")
+app = FastAPI(title="pii-poort", version="0.1.1")
 
 _vault: Vault | None = None
 

@@ -7,7 +7,7 @@ wat er toch doorheen glipt.**
 
 https://github.com/user-attachments/assets/37fdcb28-7e1f-4e36-ab36-b8a9723ae97d
 
-*Zie in één minuut hoe het werkt (klik op het beeld). De film toont de volledige opstelling: de vierde
+*Zie in één minuut hoe het werkt. De film toont de volledige opstelling: de vierde
 lamp, Context, en de tweede controle gebruiken allebei GLiNER, en dat is optioneel. Twijfelgevallen
 naar een mens sturen en de nachtelijke proef draaien regel je zelf, in je eigen applicatie en planning.*
 
@@ -16,11 +16,13 @@ tekst door tokens, jij stuurt het resultaat naar een taalmodel, en in het antwoo
 waarden terug.
 
 ```text
-jouw tekst     Sanne Jansen (BSN 111222333) belde over haar polis.
-het model ziet <PERSON_e30cbc> (BSN <NL_BSN_fd9759>) belde over haar polis.
-het model zegt Beste <PERSON_e30cbc>, uw polis loopt door.
+jouw tekst     Sanne Jansen (BSN 999990111) belde over haar polis.
+het model ziet <PERSON_bb3d77> (BSN <NL_BSN_dfa508>) belde over haar polis.
+het model zegt Beste <PERSON_bb3d77>, uw polis loopt door.
 jij krijgt     Beste Sanne Jansen, uw polis loopt door.
 ```
+
+De tokens hangen af van je eigen sleutel, dus bij jou zien ze er anders uit.
 
 Wat erin zit:
 
@@ -71,7 +73,7 @@ Vervang de persoonsgegevens in een zin:
 source .env
 curl -s http://127.0.0.1:8000/v1/pseudonymize \
   -H "X-PII-Token: $PII_TOKEN" -H "Content-Type: application/json" \
-  -d '{"text": "Sanne Jansen (BSN 111222333) belde over haar polis.", "vault_id": "demo"}' \
+  -d '{"text": "Sanne Jansen (BSN 999990111) belde over haar polis.", "vault_id": "demo"}' \
   | tee answer.json
 ```
 

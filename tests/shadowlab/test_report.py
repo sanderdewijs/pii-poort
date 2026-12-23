@@ -113,7 +113,7 @@ class TestRenderMarkdown:
                 "kind": "redactor_miss",
                 "request_id": "req_1",
                 "type": "NL_BSN",
-                "surface": "111222333",
+                "surface": "999990111",
                 "caught": True,
             },
             {
@@ -129,7 +129,7 @@ class TestRenderMarkdown:
                 "layer": "presidio",
                 "type": "NL_BSN",
                 "score": 0.75,
-                "snippet": "BSN 111222333",
+                "snippet": "BSN 999990111",
                 "canary": True,
                 "canary_type": "NL_BSN",
                 "difficulty": "plain",
@@ -260,7 +260,7 @@ class TestRenderMarkdown:
                 "start": 0,
                 "end": 9,
                 "score": 0.8,
-                "snippet": "111222333",
+                "snippet": "999990111",
                 "canary": True,
             },
             {
@@ -280,7 +280,7 @@ class TestRenderMarkdown:
                 "start": 0,
                 "end": 9,
                 "score": 0.7,
-                "snippet": "111222333",
+                "snippet": "999990111",
                 "canary": True,
             },
         ]

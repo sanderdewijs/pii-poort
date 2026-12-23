@@ -73,7 +73,7 @@ def _ping_ok_then(chat_handler):
 
 class TestPromptsAndParse:
     def test_pass_prompts_contain_json_contract_and_chunk(self) -> None:
-        chunk = "BSN 123456782 van Jan."
+        chunk = "BSN 999990123 van Jan."
         p1 = build_pass_prompt(1, chunk)
         p2 = build_pass_prompt(2, chunk)
         assert "vind alle persoonsgegevens" in p1
@@ -96,7 +96,7 @@ class TestPromptsAndParse:
                     "findings": [
                         {
                             "type": "NL_BSN",
-                            "quote": "123456782",
+                            "quote": "999990123",
                             "motivatie": "BSN",
                         }
                     ]
@@ -105,7 +105,7 @@ class TestPromptsAndParse:
         )
         findings = parse_ollama_findings_payload(content)
         assert findings is not None
-        assert findings[0]["quote"] == "123456782"
+        assert findings[0]["quote"] == "999990123"
 
     def test_malformed_json_returns_none(self) -> None:
         assert parse_ollama_findings_payload("niet-json {{{") is None
@@ -122,8 +122,8 @@ class TestFakeOllamaLayer:
         self, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         """Pass 1 and 2 each contribute; same span dedupes with passes=[1,2]."""
-        text = "Notitie: BSN 123456782 en Jan Jansen belt morgen."
-        bsn = "123456782"
+        text = "Notitie: BSN 999990123 en Jan Jansen belt morgen."
+        bsn = "999990123"
         name = "Jan Jansen"
         bsn_start = text.index(bsn)
         name_start = text.index(name)
@@ -252,8 +252,8 @@ class TestFakeOllamaLayer:
         assert layer.stats["parse_failures"] == 0  # type: ignore[attr-defined]
 
     def test_malformed_json_one_pass_other_still_counts(self) -> None:
-        text = "BSN 123456782 staat nog in de notitie."
-        bsn = "123456782"
+        text = "BSN 999990123 staat nog in de notitie."
+        bsn = "999990123"
 
         def chat_handler(request: httpx.Request) -> httpx.Response:
             payload = json.loads(request.content.decode())
@@ -395,8 +395,8 @@ def test_real_ollama_catches_bsn_union(tmp_path: Path) -> None:
             "(draait `ollama serve`?)"
         )
 
-    text = "Notitie: BSN 123456782 van Jan Jansen, geen verdere bijzonderheden."
-    bsn = "123456782"
+    text = "Notitie: BSN 999990123 van Jan Jansen, geen verdere bijzonderheden."
+    bsn = "999990123"
     batch_path = tmp_path / "shadow-batch-ollama-real.jsonl"
     _write_jsonl(
         batch_path,

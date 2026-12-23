@@ -9,7 +9,7 @@ https://github.com/user-attachments/assets/6f3e6da5-7a12-405b-9d4a-4ccd589d9d9e
 
 
 
-*See how it works in one minute (click the image). The film shows the full setup: the fourth lamp,
+*See how it works in one minute. The film shows the full setup: the fourth lamp,
 Context, and the second check both use GLiNER, which is optional. Sending doubtful texts to a person
 and running the nightly test are up to your own application and schedule.*
 
@@ -17,11 +17,13 @@ pii-poort is a small service you run yourself. It replaces personal data in Dutc
 you send the result to a language model, and it puts the original values back into the answer.
 
 ```text
-your text      Sanne Jansen (BSN 111222333) belde over haar polis.
-the model sees <PERSON_e30cbc> (BSN <NL_BSN_fd9759>) belde over haar polis.
-the model says Beste <PERSON_e30cbc>, uw polis loopt door.
+your text      Sanne Jansen (BSN 999990111) belde over haar polis.
+the model sees <PERSON_bb3d77> (BSN <NL_BSN_dfa508>) belde over haar polis.
+the model says Beste <PERSON_bb3d77>, uw polis loopt door.
 you get back   Beste Sanne Jansen, uw polis loopt door.
 ```
+
+The tokens depend on your own key, so yours will look different.
 
 What it combines:
 
@@ -71,7 +73,7 @@ Replace the personal data in a sentence:
 source .env
 curl -s http://127.0.0.1:8000/v1/pseudonymize \
   -H "X-PII-Token: $PII_TOKEN" -H "Content-Type: application/json" \
-  -d '{"text": "Sanne Jansen (BSN 111222333) belde over haar polis.", "vault_id": "demo"}' \
+  -d '{"text": "Sanne Jansen (BSN 999990111) belde over haar polis.", "vault_id": "demo"}' \
   | tee answer.json
 ```
 

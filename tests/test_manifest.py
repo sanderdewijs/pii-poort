@@ -108,7 +108,7 @@ def test_manifest_hit_survives_an_overlapping_ner_span() -> None:
 
 
 def test_regex_layer_beats_a_higher_scoring_ner_span() -> None:
-    text = "BSN 111222333 hoort bij het dossier."
+    text = "BSN 999990111 hoort bij het dossier."
     ner = [_ner(4, 13, "PERSON", score=0.99)]
     regex = [_regex(4, 13, "NL_BSN", score=0.6)]
 

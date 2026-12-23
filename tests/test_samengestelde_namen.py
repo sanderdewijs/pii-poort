@@ -31,7 +31,7 @@ if not spacy.util.is_package("nl_core_news_lg"):
 from app.analyzer import analyze_text, get_analyzer  # noqa: E402
 from app.pseudonymizer import select_spans  # noqa: E402
 
-BSN = "111222333"
+BSN = "999990111"
 IBAN = "NL91ABNA0417164300"
 POLIS = "POL-12345678"
 EMAIL = "x.y@example.nl"

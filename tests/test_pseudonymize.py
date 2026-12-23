@@ -26,7 +26,7 @@ class FakeResult:
 
 
 def test_pseudonymize_replaces_spans_right_to_left(temp_vault: Vault) -> None:
-    text = "Ik ben Jan Jansen en mijn BSN is 111222333."
+    text = "Ik ben Jan Jansen en mijn BSN is 999990111."
     results = [
         FakeResult(start=7, end=17, entity_type="PERSON"),
         FakeResult(start=33, end=42, entity_type="NL_BSN"),
@@ -35,14 +35,14 @@ def test_pseudonymize_replaces_spans_right_to_left(temp_vault: Vault) -> None:
     redacted, spans = pseudonymize_text(text, "user_1", results, temp_vault)
 
     assert "Jan Jansen" not in redacted
-    assert "111222333" not in redacted
+    assert "999990111" not in redacted
     assert "<PERSON_" in redacted
     assert "<NL_BSN_" in redacted
     assert len(spans) == 2
 
 
 def test_pseudonymize_then_depseudonymize_roundtrips(temp_vault: Vault) -> None:
-    text = "Beste Jan Jansen, je BSN 111222333 en e-mail jan@example.nl."
+    text = "Beste Jan Jansen, je BSN 999990111 en e-mail jan@example.nl."
     results = [
         FakeResult(start=6, end=16, entity_type="PERSON"),
         FakeResult(start=25, end=34, entity_type="NL_BSN"),

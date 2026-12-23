@@ -6,7 +6,7 @@ words ("rsin", "fiscaal nummer") can tell them apart. That means the
 elfproef may only *reject* here: returning ``True`` would pin the score to
 MAX_SCORE, drowning out both the deliberately low pattern score and the
 context boost this recognizer depends on — which is exactly how a
-"BSN 111222333" ended up tokenized as NL_RSIN.
+"BSN 999990111" ended up tokenized as NL_RSIN.
 
 Scores: 0.2 bare (below BSN's 0.4, so BSN wins an unqualified number),
 0.55 with context (above BSN's context-free 0.4, so RSIN wins when the

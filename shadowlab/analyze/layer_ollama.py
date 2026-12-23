@@ -62,7 +62,7 @@ PASS1_PROMPT = (
 PASS2_PROMPT = (
     "Je bent een privacy-analist gespecialiseerd in Nederlandse persoonsgegevens. "
     "Doorzoek de onderstaande tekst gericht op deze typen (met NL-voorbeelden):\n"
-    "- BSN-vormen: 9 cijfers, ook gespatieerd (bijv. 123456782 of 1234 56 782)\n"
+    "- BSN-vormen: 9 cijfers, ook gespatieerd (bijv. 999990123 of 9999 90 123)\n"
     "- Namen met tussenvoegsels en/of initialen "
     "(bijv. J. van der Berg, Marieke de Vries)\n"
     "- Postcode+huisnummer-combinaties (bijv. 1234 AB 12)\n"

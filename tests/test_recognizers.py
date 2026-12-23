@@ -16,7 +16,7 @@ CONTEXT_BOOST = 0.35
 
 
 # 11-proef BSN test set: hand-verified values.
-VALID_BSN = ["111222333", "123456782", "987654329"]
+VALID_BSN = ["999990111", "999990123", "999990135"]
 INVALID_BSN = ["111111111", "000000000", "12345678", "987654321"]
 
 
@@ -64,7 +64,7 @@ def test_iban_mod97_rejects_invalid(iban: str) -> None:
 # Both are 9 digits behind the same elfproef, so the number alone cannot
 # separate them. Returning True from validate_result would pin both to
 # MAX_SCORE (pattern_recognizer.py:237) and make the winner arbitrary —
-# which is how a "BSN 111222333" once came out as NL_RSIN.
+# which is how a "BSN 999990111" once came out as NL_RSIN.
 
 
 @pytest.mark.parametrize(
@@ -73,7 +73,7 @@ def test_iban_mod97_rejects_invalid(iban: str) -> None:
     ids=["bsn", "rsin"],
 )
 def test_valid_elfproef_returns_no_verdict_so_context_can_decide(recognizer) -> None:
-    assert recognizer.validate_result("111222333") is None
+    assert recognizer.validate_result("999990111") is None
 
 
 @pytest.mark.parametrize(
@@ -230,7 +230,7 @@ def test_polis_rejects_lowercase_and_short_digit_runs(text: str) -> None:
 @pytest.mark.parametrize(
     "text",
     [
-        "BSN 111222333",
+        "BSN 999990111",
         "KVK 12345678",
         "NR 123456",
         "REF-1234567",
@@ -249,7 +249,7 @@ def test_polis_validate_result_rejects_separated_deny_listed_labels(text: str) -
         "ZP 2728882",
         "CZ-1234567",
         "ZP2728882",
-        "BSN111222333",  # contiguous: no separator → not disqualified
+        "BSN999990111",  # contiguous: no separator → not disqualified
     ],
 )
 def test_polis_validate_result_leaves_non_labels_and_contiguous(text: str) -> None:

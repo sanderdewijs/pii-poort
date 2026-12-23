@@ -1,7 +1,8 @@
 """Bewaakt wat een buitenstaander als eerste leest en uitvoert.
 
-Drie afspraken die machinaal te controleren zijn: de twee README's laten dezelfde
-commando's en cijfers zien, elke lokale link bestaat, en elke instelling die de
+Vier afspraken die machinaal te controleren zijn: de twee README's laten dezelfde
+commando's en cijfers zien, elke lokale link bestaat, elk voorbeeld-BSN
+komt uit de testreeks, en elke instelling die de
 service leest is via compose ook echt in te stellen. Aanleiding voor de laatste:
 de GLiNER-variabelen stonden in ``.env.example`` maar bereikten de container
 nooit, zodat ``/v1/verify`` in Docker altijd 503 gaf.
@@ -15,6 +16,8 @@ import re
 from pathlib import Path
 
 import pytest
+
+from app.recognizers.nl_bsn import passes_elfproef
 
 ROOT = Path(__file__).resolve().parent.parent
 MARKDOWN = sorted([*ROOT.glob("*.md"), *(ROOT / "docs").glob("*.md")])
@@ -77,3 +80,27 @@ def test_elke_instelling_van_de_service_komt_in_de_container() -> None:
     assert "PII_TOKEN" in gelezen
     assert gelezen - compose == set(), "niet doorgegeven in docker-compose.yml"
     assert gelezen - voorbeeld == set(), "niet beschreven in .env.example"
+
+
+def test_voorbeeld_bsn_komt_uit_de_testreeks() -> None:
+    """Een nummer dat de elfproef doorstaat kan van een echt persoon zijn.
+
+    Alleen 99997xxxx t/m 99999xxxx wordt nooit uitgegeven; dezelfde reeks als in
+    ``shadowlab/canary/values.py``. Geldt voor de hele repo, ook voor tests.
+    """
+    fout = []
+    for pad in ROOT.rglob("*"):
+        rel = pad.relative_to(ROOT)
+        if (
+            not pad.is_file()
+            or pad.suffix not in {".md", ".py", ".sh", ".txt", ".jsonl", ".yml", ".toml", ".html"}
+            or rel.parts[0] in {".git", ".idea", ".venv", "venv", "data"}
+        ):
+            continue
+        for treffer in re.finditer(
+            r"(?<!\d)\d{3}([ .-]?)\d{3}\1\d{3}(?!\d)", pad.read_text(encoding="utf-8")
+        ):
+            cijfers = re.sub(r"\D", "", treffer.group())
+            if passes_elfproef(cijfers) and not re.match(r"9999[789]", cijfers):
+                fout.append(f"{rel}: {cijfers}")
+    assert not fout, fout

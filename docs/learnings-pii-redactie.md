@@ -89,7 +89,7 @@ URL-encoding (`%40` verslaat elke @-regex).
 
 ### 2.5 Gulzige patronen eten labels op
 
-`\b[A-Z]{2,3}[ -]?\d{6,9}\b` (polisnummers) matchte ook `BSN 111222333` als geheel; na
+`\b[A-Z]{2,3}[ -]?\d{6,9}\b` (polisnummers) matchte ook `BSN 999990111` als geheel; na
 overlap-trim bleef het wóórd "BSN" als polis-token achter — geen lek, wel contextvernietiging
 plus vault-vervuiling. Fix: separator alleen toestaan als het letterdeel niet in een
 label-denylist staat (BSN, KVK, NR, REF, …). Generieke les: over-redactie is een échte kost

@@ -92,7 +92,7 @@ Geen tekst. Een lijst. Elke entry heeft dezelfde vorm als een manifestentry plus
   "entities": [
     { "type": "PERSON", "role": "CLIENT",      "values": ["jan jansen", "jansen"], "canonical": "Jan Jansen" },
     { "type": "PERSON", "role": "WEDERPARTIJ", "values": ["piet"],                 "canonical": "Piet" },
-    { "type": "NL_BSN",                         "values": ["123456782"] },
+    { "type": "NL_BSN",                         "values": ["999990123"] },
     { "type": "ADDRESS",                        "values": ["kerkstraat 8 amersfoort"] }
   ]
 }
