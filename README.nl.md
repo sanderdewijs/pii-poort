@@ -5,7 +5,7 @@
 **Laat een taalmodel meewerken aan Nederlandse dossiers zonder dat het de echte namen ziet, en meet
 wat er toch doorheen glipt.**
 
-[![pii-poort: bekijk de film van een minuut](docs/film/poster-nl.png)](docs/film/film-nl.mp4)
+https://github.com/user-attachments/assets/37fdcb28-7e1f-4e36-ab36-b8a9723ae97d
 
 *Zie in één minuut hoe het werkt (klik op het beeld). De film toont de volledige opstelling: de vierde
 lamp, Context, en de tweede controle gebruiken allebei GLiNER, en dat is optioneel. Twijfelgevallen
