@@ -5,7 +5,9 @@
 **Let a language model work on Dutch case files without showing it the real names, and measure what
 still slips through.**
 
-[![pii-poort: watch the one-minute film](docs/film/poster-en.png)](docs/film/film-en.mp4)
+https://github.com/user-attachments/assets/6f3e6da5-7a12-405b-9d4a-4ccd589d9d9e
+
+
 
 *See how it works in one minute (click the image). The film shows the full setup: the fourth lamp,
 Context, and the second check both use GLiNER, which is optional. Sending doubtful texts to a person
