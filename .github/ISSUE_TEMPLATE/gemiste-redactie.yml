@@ -1,0 +1,33 @@
+name: Missed redaction / Gemiste redactie
+description: The redactor leaves a name, number or address in place / Er blijft een gegeven staan
+labels: [recall]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never paste real text here.** Invent a name or number of the same shape.
+        **Plak hier nooit echte tekst.** Verzin een naam of nummer in dezelfde vorm.
+  - type: checkboxes
+    id: verzonnen
+    attributes:
+      label: Invented data / Verzonnen gegevens
+      options:
+        - label: Everything in this issue is invented. / Alles in dit issue is verzonnen.
+          required: true
+  - type: textarea
+    id: tekst
+    attributes:
+      label: Invented text / Verzonnen tekst
+      placeholder: "Behandelaar: Femke van den Zwiersen"
+    validations:
+      required: true
+  - type: textarea
+    id: uitvoer
+    attributes:
+      label: What came out, and what you expected / Wat eruit kwam, en wat je verwachtte
+    validations:
+      required: true
+  - type: input
+    id: versie
+    attributes:
+      label: Version or commit, and changed settings / Versie of commit, en gewijzigde instellingen

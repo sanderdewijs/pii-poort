@@ -1,0 +1,5 @@
+{"ts": "2026-01-10T12:00:00Z", "rev": "aaa1111", "note": "eerste uitrol van de service", "vps": true}
+{"ts": "2026-02-03T14:30:00Z", "rev": "bbb2222", "note": "labelregel-herscan aan", "vps": true, "meting": true, "meting_note": "canary-sjabloon gaat tegelijk mee: geen nulmeting"}
+{"ts": "2026-02-17T09:00:00Z", "rev": "ccc3333", "note": "nieuwe canary-sjabloonset", "vps": true, "meting": true, "meting_note": "andere dekking; recall niet te vergelijken met de vorige set", "gedrag": false}
+{"ts": "2026-03-01T10:00:00Z", "rev": "ddd4444", "note": "cliënt komt als CLIENT uit het manifest", "vps": true, "omslag": true, "omslag_note": "het type zit in de HMAC, dus dezelfde cliënt krijgt een ander token", "token_types": {"PERSON": "CLIENT"}}
+{"ts": "2026-03-20T16:00:00Z", "rev": "eee5555", "note": "gebouwd, nog niet uitgerold", "vps": false}

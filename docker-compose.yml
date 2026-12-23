@@ -1,0 +1,47 @@
+services:
+  pii-poort:
+    build:
+      context: .
+      args:
+        WITH_GLINER: ${WITH_GLINER:-false}
+    container_name: pii-poort
+    restart: unless-stopped
+    environment:
+      - PII_TOKEN=${PII_TOKEN}
+      - PII_MASTER_KEY=${PII_MASTER_KEY}
+      - VAULT_DB_PATH=/data/vault.db
+      - REDACT_DATE_TIME=${REDACT_DATE_TIME:-true}
+      - PII_SCORE_THRESHOLD=${PII_SCORE_THRESHOLD:-0.4}
+      - PII_CAPS_RESCAN_ENABLED=${PII_CAPS_RESCAN_ENABLED:-true}
+      - PII_INITIALS_RESCAN_ENABLED=${PII_INITIALS_RESCAN_ENABLED:-true}
+      - PII_NAME_EXTEND_ENABLED=${PII_NAME_EXTEND_ENABLED:-true}
+      - PII_LABEL_RESCAN_ENABLED=${PII_LABEL_RESCAN_ENABLED:-true}
+      - PII_SALUTATION_RESCAN_ENABLED=${PII_SALUTATION_RESCAN_ENABLED:-true}
+      - PII_FIELD_RESCAN_ENABLED=${PII_FIELD_RESCAN_ENABLED:-true}
+      - PII_LOWER_RESCAN_ENABLED=${PII_LOWER_RESCAN_ENABLED:-true}
+      - PII_NAME_EXTEND_LEFT_ENABLED=${PII_NAME_EXTEND_LEFT_ENABLED:-true}
+      - PII_LINE_TRIM_ENABLED=${PII_LINE_TRIM_ENABLED:-true}
+      - PII_URLDECODE_RESCAN_ENABLED=${PII_URLDECODE_RESCAN_ENABLED:-true}
+      - PII_GLINER_ENABLED=${PII_GLINER_ENABLED:-false}
+      - PII_GLINER_THRESHOLD=${PII_GLINER_THRESHOLD:-0.6}
+      - PII_GLINER_MODEL=${PII_GLINER_MODEL:-urchade/gliner_multi_pii-v1}
+      - PII_VERIFY_THRESHOLD=${PII_VERIFY_THRESHOLD:-0.6}
+      - PII_VERIFY_RELATION_FILTER_ENABLED=${PII_VERIFY_RELATION_FILTER_ENABLED:-false}
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - VAULT_RETENTION_DAYS=${VAULT_RETENTION_DAYS:-90}
+      - SHADOW_LOG_ENABLED=${SHADOW_LOG_ENABLED:-false}
+      - SHADOW_RETENTION_DAYS=${SHADOW_RETENTION_DAYS:-30}
+    volumes:
+      - ./data:/data
+      - hf-cache:/home/app/.cache/huggingface
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/healthz').status==200 else 1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+volumes:
+  hf-cache:

@@ -1,0 +1,20 @@
+# Triage van restlek-kandidaten in de reviewwachtrij (shadowlab).
+#
+# Dit schema oordeelt NIET over de redactie zelf. Het beoordeelt kandidaten die
+# een andere laag al heeft gevonden, en het doel is de wachtrij te sorteren —
+# niet te filteren.
+id        = "pii.restlek.v1"
+kind      = "gate"
+labels    = ["LEK", "VALS_ALARM"]
+true_label = "LEK"
+
+# Fail open naar de veilige kant: valt het model uit, dan geldt de kandidaat als
+# lek en blijft hij bovenaan de wachtrij staan. Een kandidaat mag nooit lager
+# eindigen omdat de beoordelaar onbereikbaar was.
+default   = "LEK"
+threshold = 0.50
+prompt    = "schemas/pii.restlek.v1.prompt.md"
+
+[betekenis]
+LEK         = "ja — hier staat een persoonsgegeven dat geredigeerd had moeten worden"
+VALS_ALARM  = "nee — dit is geen persoonsgegeven, maar bijvoorbeeld een generieke rol, een familie- of relatiewoord, een ziektenaam, een medicijn, een organisatie, of al gemaskeerde tekst"

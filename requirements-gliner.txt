@@ -1,0 +1,6 @@
+# Optional: enable with PII_GLINER_ENABLED=true. Service image stays torch-free unless installed.
+gliner==0.2.28
+# Vastgezet omdat gliner alleen een ondergrens geeft: torch 2.16 heeft torch.jit.script niet meer,
+# en dan start de service niet.
+torch==2.13.0
+transformers==5.13.1

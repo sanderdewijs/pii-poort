@@ -1,0 +1,5 @@
+# Alles om de tests en de linter te draaien. Het Docker-image installeert dit niet.
+-r requirements.txt
+pytest==8.3.4
+pytest-asyncio==0.25.0
+ruff==0.17.8

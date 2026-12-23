@@ -1,0 +1,49 @@
+# decide() — getypeerde, gekalibreerde beslissingen. Zie docs/decide-ontwerp.md.
+httpx==0.28.1
+
+# Buiten pip, en net zo dragend: de llama-server-build. De veldnamen in
+# `completion_probabilities` zijn tussen llama.cpp-versies verschoven, dus de
+# adapter faalt luid op een onbekende vorm in plaats van te raden
+# (docs/decide-ontwerp.md §14.3). Vastgesteld met scripts/decide_smoke.py:
+#
+#   llama-server:  version 0.4.1 (build 10964, commit b29c606e2)
+#                  AppleClang 21.0.0, Darwin arm64 — brew install llama.cpp
+#   responsvorm:   top_logprobs / logprob  (de "nieuwe" vorm in backend.py)
+#   labeltokens:   A-F zijn 32..37, elk precies één token bij Qwen3-4B
+#   label_mass:    ~1,0 op deze build; de top-k bevat wel niet-labeltokens
+#                  (`Label` op 1,03e-06), dus de server normaliseert niet voor
+#                  ons en backend.py doet dat zelf — §8.1
+#
+# n_probs: 20 is de standaard. De eerdere waarneming dat 64 "degenereerde"
+# (alle kansen ~1e-9, winnend token afwezig) was geen serverfout maar onze
+# eigen parser: een witruimtevariant van de winnaar verderop in de lijst
+# overschreef hem na .strip() — zie decide-ontwerp.md §8.4. Sinds 22-09-2026
+# telt _collect op. Hoger mag, maar meet het met het rookscript.
+#
+# draaien:
+#   llama-server -hf unsloth/Qwen3-4B-Instruct-2507-GGUF:Q4_K_M \
+#     --port 8081 --host 127.0.0.1 --parallel 1 -c 4096
+#
+# Zonder --parallel 1 -c 4096 reserveert hij vier slots van ~100k context en
+# loopt een 32 GB Mac vast op de KV-cache. Onze prompts zijn ~600 tokens.
+#
+# -c 4096 houdt een dossierchunk van ~12.400 tekens (3215 tokens) makkelijk. Voor
+# de annotatielaag toch ruimer draaien, er komt een systeemprompt bij:
+#
+#   llama-server ... --parallel 1 -c 8192
+#
+# Tweede model, voor de onafhankelijkheidseis uit learnings §1.4 (detector en
+# oordelaar mogen niet dezelfde familie zijn):
+#
+#   llama-server -hf unsloth/gemma-3-4b-it-GGUF:Q4_K_M \
+#     --port 8081 --host 127.0.0.1 --parallel 1 -c 8192
+#
+#   labeltokens:   A-F zijn 236776/236799/236780/236796/236788/236811,
+#                  elk precies een token; label_mass ~1,0 op een korte state
+#
+#   rookproef:     groen op 22-09-2026 na de parserfix van §8.4. Prefix-
+#                  hergebruik op een dossierchunk: warm 117 van 3223 tokens,
+#                  91 ms tegen 1297 ms koud (§8.3). Op een korte state geen
+#                  gedeeltelijk hergebruik; maakt voor §4.1 niet uit.
+#   De backtest van die ochtend (84x low_label_mass) was dezelfde parserfout
+#   en is ongeldig; opnieuw draaien.

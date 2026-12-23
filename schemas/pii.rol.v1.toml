@@ -1,0 +1,22 @@
+# Rolclassificatie voor de annotatielaag. Zie docs/decide-ontwerp.md §4.3 en
+# docs/annotatielaag-en-rag-keten.md §4.4. De lijst is gesloten en Nederlands;
+# besluit van 21-09-2026, docs/decide-ontwerp.md §13.2.
+id        = "pii.rol.v1"
+kind      = "choice"
+labels    = ["CLIENT", "WEDERPARTIJ", "GEMACHTIGDE", "GETUIGE", "DERDE", "GEEN"]
+default   = "GEEN"
+threshold = 0.70
+prompt    = "schemas/pii.rol.v1.prompt.md"
+
+# De volgorde hierboven bepaalt de letter (A..F) in de gerenderde prompt; de
+# betekenis hieronder is wat het model leest. Beide gaan in prompt_hash.
+#
+# Geen {subject} in een betekenis: dit blok staat in de gecachte prefix, dus
+# alles wat per vraag verandert hoort erachter (docs/decide-ontwerp.md §8.3).
+[betekenis]
+CLIENT      = "de cliënt: de partij namens wie de zaak of de vraag speelt"
+WEDERPARTIJ = "de wederpartij: de partij tegenover de cliënt"
+GEMACHTIGDE = "de gemachtigde: advocaat, adviseur of vertegenwoordiger van een partij"
+GETUIGE     = "de getuige"
+DERDE       = "een derde, die geen van bovenstaande rollen heeft"
+GEEN        = "onduidelijk, of het gaat hier niet om een persoon"

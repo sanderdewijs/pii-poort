@@ -1,0 +1,27 @@
+name: Bug
+description: Something else does not work / Iets anders werkt niet
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never paste real text or logs with personal data here.** Use invented values.
+        **Plak hier nooit echte tekst of logs met persoonsgegevens.** Gebruik verzonnen waarden.
+        Security problem? Use the Security tab instead of this form.
+  - type: checkboxes
+    id: verzonnen
+    attributes:
+      label: Invented data / Verzonnen gegevens
+      options:
+        - label: This issue contains no real personal data. / Dit issue bevat geen echte persoonsgegevens.
+          required: true
+  - type: textarea
+    id: probleem
+    attributes:
+      label: What happens, and how to reproduce it / Wat gebeurt er, en hoe reproduceer je het
+    validations:
+      required: true
+  - type: input
+    id: versie
+    attributes:
+      label: Version or commit / Versie of commit

@@ -1,0 +1,27 @@
+{
+  "gegenereerd": "2026-12-05T13:50:25Z",
+  "bron": "Wikidata (CC0), P735 voornaam x P27 nationaliteit",
+  "endpoint": "https://qlever.dev/api/wikidata",
+  "nl_landen": [
+    "Q29999",
+    "Q55"
+  ],
+  "be_landen": [
+    "Q31"
+  ],
+  "drempel_nl": 3,
+  "drempel_be": 20,
+  "min_lengte": 3,
+  "opentaal_commit": "b250510dda431785f962019167d1415198ff3905",
+  "opentaal_licentie": "Revised BSD en/of CC BY 3.0, https://github.com/OpenTaal/opentaal-wordlist",
+  "items_nl": 8390,
+  "items_be": 4973,
+  "items_gekozen": 3043,
+  "zonder_label": 0,
+  "afgewezen_vorm": 57,
+  "opentaal_treffers": 265,
+  "woord_factor": 12,
+  "spacy_model": "nl_core_news_lg 3.7.0",
+  "woordbotsingen": 197,
+  "namen": 2761
+}

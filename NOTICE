@@ -1,0 +1,26 @@
+pii-poort
+Copyright 2026 Sander de Wijs
+
+This product includes data derived from third-party sources:
+
+- app/resources/voornamen.txt
+  Dutch and Belgian first names from Wikidata (https://www.wikidata.org),
+  released under CC0 1.0.
+
+- app/resources/voornamen_woordbotsingen.txt, and the filtering of
+  app/resources/voornamen.txt
+  Derived with the OpenTaal word list, "Nederlandse woordenlijst" by OpenTaal
+  (https://opentaal.org, https://github.com/OpenTaal/opentaal-wordlist),
+  (c) OpenTaal and contributors, used under CC BY 3.0
+  (https://creativecommons.org/licenses/by/3.0/). Changes: only the overlap
+  with the first-name list was kept.
+
+The exact versions are recorded in app/resources/voornamen.meta.json.
+
+- docs/film/film.html
+  Contains the IBM Plex Mono and IBM Plex Sans typefaces,
+  Copyright 2017 IBM Corp., licensed under the SIL Open Font License 1.1.
+  The licence text is in docs/film/OFL-IBM-Plex.txt.
+
+The language models are not part of this repository. They are downloaded at
+build or run time and carry their own licences; see README.md.

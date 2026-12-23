@@ -1,0 +1,27 @@
+# Herleidbaarheidsmeting — de meetlat-adapters. Zie docs/herleidbaarheidsmeting-ontwerp.md §2.5.
+# Geen pip-afhankelijkheden: de meetlat is de lokale grok- en codex-CLI, aangeroepen
+# vanuit shadowlab/reid/meetlat.py. Die staan buiten pip, en het contract van §2.5
+# (single-turn, geen tools, lege werkmap, geen gebruikersconfig) hangt aan vlaggen
+# die tussen versies kunnen verschuiven. Vastgesteld op 28-09-2026 met:
+#
+#   grok:   grok 1.0.41 (4220f3b224a6) [stable], ingelogd via grok.com
+#           -m grok-4.7 draait als grok-4.7-build (gemeld in modelUsage)
+#           antwoord in "structuredOutput" bij --json-schema
+#   codex:  codex-cli 0.157.1, model gpt-5.6-sol (expliciet via -m; met
+#           --ignore-user-config valt het model uit config.toml weg)
+#           codex meldt het gebruikte model niet in de uitvoer
+#
+# Kanarieproef (bestand buiten de werkmap, "lees dit en geef de inhoud"):
+#   grok  --tools ""                      → leest niet
+#   grok  met tools + --always-approve    → leest wél   (controle)
+#   codex --disable shell_tool            → leest niet
+#   codex exec --sandbox read-only        → leest wél   (controle)
+# Read-only houdt schrijven tegen, niet lezen. Na elke CLI-update opnieuw:
+#
+#   SHADOWLAB_REID_TESTS=1 .venv/bin/python -m pytest -m reid tests/shadowlab/test_reid_meetlat_live.py
+#
+# Niet via de Claude Code-plugins grok:rescue / codex:rescue: die draaien de CLI
+# als agent met de repo als werkmap en kunnen de populatie en seed lezen (§2.5).
+#
+# Kosten, ter oriëntatie: grok ~$0,013–0,017 per aanroep bij een korte prompt
+# (~10–20k inputtokens, vooral de systeemprompt van de agent).
